@@ -22,7 +22,7 @@ Release tags are final versions from v8.4.0 on. An empty commit is enough to sta
 Add `[skip ci]` to the message of a commit that shouldn't start one.
 
 Each version is built from source with cibuildwheel, using SpiceyPy's own wheel settings, then benchmarked on the
-runner. The Python version is set by `PYTHON_VERSION` and `CIBW_BUILD` at the top of
+runner. The Python version is set by `PYTHON_VERSION` and `WHEEL` at the top of
 [benchmark.yml](.github/workflows/benchmark.yml).
 
 ## Results
