@@ -2,7 +2,7 @@
 
 Benchmark results for [SpiceyPy](https://github.com/AndrewAnnex/SpiceyPy), comparing its ctypes functions with
 their compiled `cyice` counterparts. The benchmarks themselves are in SpiceyPy, in `spiceypy.benchmarks`; this repo
-runs them, stores the results, and has the script that shows them as a table.
+runs them and stores the results, which the SpiceyPy docs show as a table.
 
 It runs separately from SpiceyPy's own CI and releases, and needs no secrets: the workflow only writes to this repo.
 
@@ -37,17 +37,8 @@ cyice times within a file rather than the times in two files.
 
 To run a release again, enter its tag in the *Run workflow* form, or delete its file.
 
-## Showing the table
+## Showing the results
 
-[web/benchmarks.js](web/benchmarks.js) and [web/benchmarks.css](web/benchmarks.css) draw the table in any page that
-has this element, fetching the results when the page is viewed:
-
-    <div class="spiceypy-benchmarks" data-version="v8.5.0"></div>
-
-To see it locally, build `preview.html`, a single page with the results included, and open it in a browser:
-
-    python scripts/make_preview.py            # the results in results/
-    python scripts/make_preview.py sample     # the sample results
-
-`sample/` has results from a local run of the published v8.4.0 and v8.5.0 wheels, for working on the table. They
-aren't comparable with the ones in `results/`.
+The [cyice page](https://spiceypy.readthedocs.io/en/latest/cyice.html#benchmarks) of the SpiceyPy docs shows these
+results as a table. Its script, `docs/_static/benchmarks.js` in SpiceyPy, fetches `index.json` and the result files
+when the page is viewed, so changing their names or format would break docs that are already published.
