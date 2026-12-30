@@ -5,6 +5,7 @@
   --bm-head: #f3f5f7;
   --bm-faster: #17703a;
   --bm-slower: #a8321f;
+  --bm-active: #1f5fbf;
 }
 .spiceypy-benchmarks .bm-controls { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 1rem 0; }
 .spiceypy-benchmarks select,
@@ -19,6 +20,10 @@
 .spiceypy-benchmarks td:first-child { text-align: left; }
 .spiceypy-benchmarks thead th { background: var(--bm-head); }
 .spiceypy-benchmarks thead button { all: unset; cursor: pointer; font-weight: 600; }
+.spiceypy-benchmarks .bm-carets { display: inline-flex; flex-direction: column; margin-left: 0.4rem; vertical-align: middle; font-size: 0.55rem; line-height: 1; color: var(--bm-muted); }
+.spiceypy-benchmarks .bm-carets span { opacity: 0.4; }
+.spiceypy-benchmarks .bm-carets .bm-active { color: var(--bm-active); opacity: 1; }
+.spiceypy-benchmarks thead button:hover .bm-carets span { opacity: 1; }
 .spiceypy-benchmarks thead button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .spiceypy-benchmarks td { font-variant-numeric: tabular-nums; }
 .spiceypy-benchmarks td:first-child { font-family: ui-monospace, monospace; }

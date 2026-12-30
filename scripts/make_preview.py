@@ -23,6 +23,7 @@ body {{ font: 16px/1.5 system-ui, sans-serif; max-width: 960px; margin: 2rem aut
   body {{ background: #16181c; color: #e4e6ea; }}
   .spiceypy-benchmarks {{
     --bm-muted: #a0a8b2; --bm-line: #363b43; --bm-head: #22262c; --bm-faster: #6fd08f; --bm-slower: #ff9a85;
+    --bm-active: #8ab4ff;
   }}
 }}
 </style>

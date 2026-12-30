@@ -69,10 +69,23 @@
     });
     const head = el("tr");
     for (const column of columns) {
-      const arrow = column.key === key ? (down ? " ↓" : " ↑") : "";
-      const button = el("button", { type: "button", onclick: () => onSort(column.key) }, column.label + arrow);
+      const active = column.key === key;
+      // both carets always show, so it's clear that every column sorts
+      const carets = el(
+        "span",
+        { className: "bm-carets", ariaHidden: "true" },
+        el("span", { className: active && !down ? "bm-active" : "" }, "▲"),
+        el("span", { className: active && down ? "bm-active" : "" }, "▼"),
+      );
+      const button = el(
+        "button",
+        { type: "button", title: `Sort by ${column.label}`, onclick: () => onSort(column.key) },
+        column.label,
+        carets,
+      );
+      button.dataset.key = column.key;
       const cell = el("th", { scope: "col" }, button);
-      if (arrow) cell.setAttribute("aria-sort", down ? "descending" : "ascending");
+      if (active) cell.setAttribute("aria-sort", down ? "descending" : "ascending");
       head.append(cell);
     }
     const body = el("tbody");
@@ -124,6 +137,9 @@
       ),
     );
     SECTIONS.forEach((section, index) => {
+      const box = el("section");
+      box.dataset.section = index;
+      target.append(box);
       const all = rows(result, section.vectorized);
       const compared = all.filter((row) => row.speedup !== undefined);
       const shown = all.filter((row) => row.name.includes(filter));
@@ -138,7 +154,7 @@
         ? ` Median speedup of cyice over ctypes: ${ratio(middle(compared.map((row) => row.speedup)))}` +
           ` across ${compared.length} functions.`
         : "";
-      target.append(
+      box.append(
         el("h2", {}, section.title),
         el("p", { className: "bm-note" }, section.note + summary),
         shown.length
@@ -146,6 +162,8 @@
               const same = sorts[index].key === key;
               sorts[index] = { key, down: same ? !sorts[index].down : key !== "name" };
               redraw();
+              // the redraw replaced the button that was pressed
+              target.querySelector(`[data-section="${index}"] [data-key="${key}"]`).focus();
             })
           : el("p", {}, "No matching functions."),
       );
